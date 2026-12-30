@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - QuickBite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #fffaf3;
+            color: #292929;
+        }
+        header {
+            background: #ed762d;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h2 { margin: 0; }
+        header a { color: white; text-decoration: none; }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+        .cart-card {
+            background: white;
+            padding: 22px;
+            margin: 15px 0;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px #00000010;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .cart-card h3 { margin: 0 0 8px; }
+        .price { color: #ed762d; font-weight: 600; }
+        input {
+            width: 65px;
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font: inherit;
+        }
+        button, .checkout {
+            background: #ed762d;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font: inherit;
+            text-decoration: none;
+        }
+        .remove { background: #555; }
+        .total {
+            text-align: right;
+            background: #fff0e3;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+        .empty { text-align: center; padding: 50px 10px; }
+        @media(max-width: 600px) {
+            .container { padding: 15px; }
+            .total { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>🍔 QuickBite</h2>
+    <a href="{{ url_for('student_dashboard') }}">← Continue Shopping</a>
+</header>
+
+<div class="container">
+    <h1>🛒 My Shopping Cart</h1>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="cart-card">
+            <div>
+                <h3>{{ item.food_name }}</h3>
+                <p class="price">₹{{ "%.2f"|format(item.price) }} each</p>
+                <p>Subtotal: ₹{{ "%.2f"|format(item.subtotal) }}</p>
+            </div>
+
+            <form action="{{ url_for('update_cart') }}" method="POST">
+                <input type="hidden" name="food_id" value="{{ item.food_id }}">
+                <label>Qty:</label>
+                <input type="number" name="quantity"
+                       value="{{ item.quantity }}" min="1" max="20" required>
+                <button type="submit">Update</button>
+            </form>
+
+            <form action="{{ url_for('remove_from_cart', food_id=item.food_id) }}"
+                  method="POST">
+                <button type="submit" class="remove">Remove</button>
+            </form>
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            <h2>Total Amount: ₹{{ "%.2f"|format(total_amount) }}</h2>
+            <a class="checkout" href="{{ url_for('checkout') }}">
+                Proceed to Checkout →
+            </a>
+        </div>
+    {% else %}
+        <div class="empty">
+            <h2>Your cart is empty!</h2>
+            <p>Add some delicious food to get started.</p>
+            <a class="checkout" href="{{ url_for('student_dashboard') }}">
+                Explore Food Menu
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

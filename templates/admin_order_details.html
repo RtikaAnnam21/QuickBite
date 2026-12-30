@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fffaf3;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #ed762d;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 750px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #ed762d;
+            color: white;
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #ed762d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #ed762d;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="{{ url_for('admin_orders') }}">← Back to Orders</a>
+
+<h1>Order Details</h1>
+
+<div class="box">
+
+    <h3>Order Information</h3>
+
+    <p><b>Order ID:</b> {{ order['order_id'] }}</p>
+    <p><b>Student:</b> {{ order['name'] }}</p>
+    <p><b>Email:</b> {{ order['email'] }}</p>
+    <p><b>Phone:</b> {{ order['phone'] }}</p>
+    <p><b>Order Date:</b> {{ order['order_date'] }}</p>
+    <p><b>Pickup Time:</b> {{ order['pickup_time'] }}</p>
+    <p><b>Total:</b> ₹{{ order['total_amount'] }}</p>
+
+    <h3>Ordered Food Items</h3>
+
+    <table>
+        <tr>
+            <th>Food Name</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item['food_name'] }}</td>
+            <td>{{ item['quantity'] }}</td>
+            <td>₹{{ item['subtotal'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Update Order Status</h3>
+
+    <form method="POST"
+          action="{{ url_for('admin_update_order',
+          order_id=order['order_id']) }}">
+
+        <select name="order_status" required>
+            <option value="Pending"
+                {% if order['order_status'] == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Preparing"
+                {% if order['order_status'] == 'Preparing' %}selected{% endif %}>
+                Preparing
+            </option>
+
+            <option value="Ready"
+                {% if order['order_status'] == 'Ready' %}selected{% endif %}>
+                Ready
+            </option>
+
+            <option value="Completed"
+                {% if order['order_status'] == 'Completed' %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Cancelled"
+                {% if order['order_status'] == 'Cancelled' %}selected{% endif %}>
+                Cancelled
+            </option>
+        </select>
+
+        <button type="submit">Update Status</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

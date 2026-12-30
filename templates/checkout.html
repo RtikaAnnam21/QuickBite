@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - QuickBite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            background: #fffaf3;
+            margin: 0;
+            padding: 30px;
+        }
+        .box {
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+        h1 { color: #ed762d; text-align: center; }
+        .total {
+            background: #fff0e3;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        label { display: block; margin-top: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font: inherit;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #ed762d;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .note { color: #666; font-size: 13px; }
+        a { color: #ed762d; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>QuickBite Checkout</h1>
+
+    <h3>Order Summary</h3>
+
+    {% for item in cart_items %}
+        <p>{{ item.food_name }} × {{ item.quantity }}
+           — ₹{{ "%.2f"|format(item.subtotal) }}</p>
+    {% endfor %}
+
+    <div class="total">
+        Total Amount: ₹{{ "%.2f"|format(total_amount) }}
+    </div>
+
+    <form action="{{ url_for('confirm_payment') }}" method="POST">
+        <label>Pickup Time</label>
+        <input type="time" name="pickup_time" required>
+
+        <h3>Choose Payment Method</h3>
+
+<label style="display:flex; align-items:center; gap:10px;">
+    <input type="radio" name="payment_method"
+           value="Demo" checked required>
+    💳 Demo Online Payment
+</label>
+
+<label style="display:flex; align-items:center; gap:10px;">
+    <input type="radio" name="payment_method"
+           value="Cash">
+    💵 Cash on Pickup
+</label>
+
+<p class="note">
+    Demo payment is simulated. For Cash on Pickup,
+    pay at the canteen counter when collecting your order.
+</p>
+
+<button type="submit" class="place-order-btn">
+    Confirm Order
+</button>
+
+<style>
+.place-order-btn {
+    width: 100%;
+    padding: 15px;
+    background: #ed762d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+</style>
+</div>
+
+</body>
+</html>

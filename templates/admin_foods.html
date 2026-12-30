@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Food - QuickBite</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #fff7f0;
+            padding: 25px;
+        }
+        h1 { color: #ed762d; }
+        .add {
+            display: inline-block;
+            background: #ed762d;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th { background: #ed762d; color: white; }
+        .edit {
+            color: #1674c5;
+            text-decoration: none;
+        }
+        .delete {
+            background: #d94343;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .message { color: green; }
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #ed762d;
+        }
+    </style>
+</head>
+<body>
+
+<h1> Manage Food Items</h1>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+<a class="add" href="{{ url_for('admin_add_food') }}">
+    + Add New Food
+</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Food Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Availability</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for food in foods %}
+    <tr>
+        <td>{{ food['food_id'] }}</td>
+        <td>{{ food['food_name'] }}</td>
+        <td>{{ food['category'] }}</td>
+        <td>₹{{ "%.2f"|format(food['price']) }}</td>
+        <td>{{ food['availability'] }}</td>
+        <td>
+            <a class="edit"
+               href="{{ url_for('admin_edit_food', food_id=food['food_id']) }}">
+                Edit
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('admin_delete_food', food_id=food['food_id']) }}"
+                  style="display:inline"
+                  onsubmit="return confirm('Delete this food item?');">
+                <button class="delete" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="6">No food items added yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a class="back" href="{{ url_for('admin_dashboard') }}">
+    ← Back to Dashboard
+</a>
+
+</body>
+</html>

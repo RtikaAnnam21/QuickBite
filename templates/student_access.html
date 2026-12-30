@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Access | Smart Canteen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff4e9, #ffe0c8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.container {
+    width: 900px;
+    min-height: 500px;
+    background: white;
+    border-radius: 25px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #00000015;
+}
+
+.left {
+    width: 45%;
+    background: #ed762d;
+    color: white;
+    padding: 55px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 35px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.left p {
+    font-size: 14px;
+    line-height: 1.9;
+    opacity: 0.9;
+}
+
+.food {
+    font-size: 75px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.right {
+    width: 55%;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    color: #ed762d;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 35px;
+}
+
+.right h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.option {
+    border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.3s;
+}
+
+.option:hover {
+    border-color: #ed762d;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #ed762d15;
+}
+
+.option h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.option p {
+    font-size: 12px;
+    color: #888;
+}
+
+.option a {
+    text-decoration: none;
+    background: #ed762d;
+    color: white;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.option a:hover {
+    background: #c95a1b;
+}
+
+.back {
+    text-align: center;
+    margin-top: 15px;
+    color: #888;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.back:hover {
+    color: #ed762d;
+}
+
+@media(max-width:700px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .left h1 {
+        font-size: 28px;
+    }
+
+    .food {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SECTION -->
+    <div class="left">
+
+        <h1>Welcome to a Smarter Food Experience!</h1>
+
+        <p>
+            Delicious food, easy ordering and more time
+            for what matters. Start your journey with
+            Smart Canteen today.
+        </p>
+
+        <div class="food">🍔 🍕 🍟</div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="right">
+
+        <div class="logo">Smart Canteen.</div>
+
+        <h2>Hello, Student! 👋</h2>
+
+        <p class="subtitle">
+            Choose how you would like to continue.
+        </p>
+
+        <!-- REGISTER OPTION -->
+        <div class="option">
+
+            <div>
+                <h3>New Student?</h3>
+                <p>Create your account to get started.</p>
+            </div>
+
+            <a href="{{ url_for('register') }}">Register</a>
+
+        </div>
+
+        <!-- LOGIN OPTION -->
+        <div class="option">
+
+            <div>
+                <h3>Already Registered?</h3>
+                <p>Login to order your favourite food.</p>
+            </div>
+
+            <a href="{{ url_for('login') }}">Login</a>
+
+        </div>
+
+        <!-- BACK TO HOME -->
+        <a href="{{ url_for('index') }}" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

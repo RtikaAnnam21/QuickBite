@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | QuickBite</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff7ef;
+            margin: 0;
+            padding: 25px;
+            color: #333;
+        }
+
+        h1 {
+            color: #ed762d;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .order-card {
+            background: white;
+            max-width: 700px;
+            margin: 22px auto;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .token {
+            background: #fff0e4;
+            color: #ed762d;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 23px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .order-info p {
+            margin: 12px 0;
+        }
+
+        .items {
+            background: #fffaf5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 18px 0;
+        }
+
+        .items h3 {
+            color: #ed762d;
+            margin-top: 0;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .payment {
+            font-weight: bold;
+            color: #16864b;
+        }
+
+        .cancelled {
+            color: #d33;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .cancel-btn:hover {
+            background: #b52a37;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            color: #ed762d;
+            text-decoration: none;
+            margin: 25px;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Orders 🍴</h1>
+
+    <p class="subtitle">
+        Track your QuickBite orders and payment details.
+    </p>
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <div class="token">
+            Token: {{ order['token_no'] or 'Not Generated' }}
+        </div>
+
+        <div class="order-info">
+
+            <p><b>Order ID:</b> {{ order['order_id'] }}</p>
+
+            <p><b>Order Date:</b> {{ order['order_date'] }}</p>
+
+            <p><b>Pickup Time:</b> {{ order['pickup_time'] }}</p>
+
+        </div>
+
+        <div class="items">
+
+            <h3>Ordered Food Items</h3>
+
+            {% for item in order_items.get(order['order_id'], []) %}
+
+            <div class="item-row">
+
+                <span>
+                    {{ item['food_name'] }} × {{ item['quantity'] }}
+                </span>
+
+                <b>₹{{ "%.2f"|format(item['subtotal']) }}</b>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p>
+            <b>Total Amount:</b>
+            ₹{{ "%.2f"|format(order['total_amount']) }}
+        </p>
+
+        <p class="payment">
+            Payment: {{ order['payment_status'] or 'Not Paid' }}
+        </p>
+
+        <p class="status">
+            Order Status: {{ order['order_status'] }}
+        </p>
+
+        {% if order['order_status'] == 'Cancelled' %}
+
+            <p class="cancelled">
+                This order has been cancelled.
+            </p>
+
+        {% elif order['order_status'] == 'Pending' %}
+
+            <form
+                action="{{ url_for('cancel_order', order_id=order['order_id']) }}"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to cancel this order?');"
+            >
+
+                <button type="submit" class="cancel-btn">
+                    Cancel Order
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        <h3>No Orders Yet!</h3>
+        <p>Your food orders will appear here.</p>
+    </div>
+
+    {% endfor %}
+
+    <a href="{{ url_for('student_dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</body>
+</html>

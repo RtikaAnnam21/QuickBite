@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickBite - Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff7f0;
+            color: #333;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            background: #242424;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            color: #ff914d;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #ed762d;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 245px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            color: #333;
+        }
+
+        .admin {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            color: #ed762d;
+            box-shadow: 0 2px 8px #0001;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome {
+            background: linear-gradient(120deg, #ed762d, #ffad70);
+            padding: 35px;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 12px;
+            font-size: 28px;
+        }
+
+        .welcome p {
+            line-height: 1.6;
+        }
+
+        /* STATISTICS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+            border-left: 5px solid #ed762d;
+        }
+
+        .card p {
+            color: #777;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .card h2 {
+            color: #ed762d;
+            font-size: 32px;
+        }
+
+        /* QUICK MANAGEMENT */
+
+        .section {
+            background: white;
+            padding: 28px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        .section h2 {
+            margin-bottom: 22px;
+            color: #333;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .actions a {
+            background: #fff1e6;
+            color: #d95e17;
+            padding: 22px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+            line-height: 1.5;
+        }
+
+        .actions a:hover {
+            background: #ed762d;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .note {
+            color: #888;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2 class="logo">🍔 QuickBite</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="active">
+         Dashboard
+    </a>
+
+    <a href="{{ url_for('admin_foods') }}">
+         Manage Food
+    </a>
+
+    <a href="{{ url_for('admin_add_food') }}">
+        + Add Food Items
+    </a>
+
+    <a href="{{ url_for('admin_students') }}">
+         View Students
+    </a>
+
+    <a href="{{ url_for('admin_orders') }}">
+    Manage Orders
+</a>
+    <a href="{{ url_for('food_provider') }}">Food Provider Dashboard</a>
+    
+    <a href="#">
+         Food Availability
+    </a>
+
+    <a href="{{ url_for('admin_profile') }}">
+         My Profile
+    </a>
+
+    <a href="{{ url_for('admin_logout') }}">
+         Logout
+    </a>
+     
+      <a href="{{ url_for('index') }}" class="back">
+            ← Back to Home
+        </a>
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="admin">
+            👤 {{ session['admin_name'] }}
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ session['admin_name'] }}!
+        </h1>
+
+        <p>
+            Manage your Smart Canteen operations from one place.
+            Keep your food menu updated and monitor registered students.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <p> Total Students</p>
+            <h2>{{ student_count }}</h2>
+        </div>
+
+        <div class="card">
+            <p> Total Admins</p>
+            <h2>{{ admin_count }}</h2>
+        </div>
+
+        <div class="card">
+            <p> Total Food Items</p>
+            <h2>{{ food_count }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK MANAGEMENT -->
+
+    <div class="section">
+
+        <h2>Quick Management</h2>
+
+        <div class="actions">
+
+            <a href="{{ url_for('admin_foods') }}">
+                <br>
+                Manage Food Items
+            </a>
+
+            <a href="{{ url_for('admin_add_food') }}">
+                + <br>
+                Add New Food
+            </a>
+
+            <a href="{{ url_for('admin_students') }}">
+                <br>
+                View All Students
+            </a>
+
+            <a href="#">
+                <br>
+                Manage Orders
+            </a>
+
+            <a href="#">
+                <br>
+                Food Availability
+            </a>
+
+            <a href="{{ url_for('admin_profile') }}">
+                <br>
+                Admin Profile
+            </a>
+
+        </div>
+
+        <p class="note">
+            QuickBite – Smart Canteen Pre-Order System
+        </p>
+
+    </div>
+
+
+    <footer>
+        © 2026 QuickBite | Smart Canteen Management System
+    </footer>
+
+</div>
+
+</body>
+</html>

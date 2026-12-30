@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Orders - Smart Canteen</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7ef;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ed762d;
+        }
+
+        .search-box {
+            text-align: center;
+            margin: 25px;
+        }
+
+        input {
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 220px;
+        }
+
+        button {
+            padding: 9px 13px;
+            background: #ed762d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #eee;
+            text-align: center;
+        }
+
+        th {
+            background: #ed762d;
+            color: white;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        a {
+            color: #ed762d;
+            text-decoration: none;
+        }
+
+        .paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .cancelled {
+            color: red;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Manage Orders</h1>
+
+<div class="search-box">
+    <form method="GET" action="{{ url_for('admin_orders') }}">
+        <input type="text" name="token"
+               placeholder="Search Token Number">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<div class="table-container">
+<table>
+    <tr>
+        <th>Order ID</th>
+        <th>Token Number</th>
+        <th>Student Name</th>
+        <th>Phone</th>
+        <th>Pickup Time</th>
+        <th>Total Amount</th>
+        <th>Order Status</th>
+        <th>Payment Method</th>
+        <th>Payment Status</th>
+        <th>Transaction ID</th>
+        <th>Update Order</th>
+        <th>Details</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order['order_id'] }}</td>
+
+        <td><b>{{ order['token_no'] }}</b></td>
+
+        <td>{{ order['student_name'] }}</td>
+
+        <td>{{ order['student_phone'] }}</td>
+
+        <td>{{ order['pickup_time'] }}</td>
+
+        <td>₹{{ order['total_amount'] }}</td>
+
+        <td>{{ order['order_status'] }}</td>
+
+        <td>{{ order['payment_method'] or 'Not Recorded' }}</td>
+
+        <td>
+            {% if order['payment_status'] == 'Successful (Demo)' %}
+                <span class="paid">Paid (Demo)</span>
+
+            {% elif order['payment_status'] == 'Paid' %}
+                <span class="paid">Paid</span>
+
+            {% elif order['payment_status'] == 'Pending' %}
+                <span class="pending">Pending</span>
+
+            {% elif order['payment_status'] in ['Cancelled', 'Reversed (Demo)'] %}
+                <span class="cancelled">
+                    {{ order['payment_status'] }}
+                </span>
+
+            {% else %}
+                {{ order['payment_status'] or 'Not Recorded' }}
+            {% endif %}
+
+            {% if order['payment_method'] == 'Cash'
+                  and order['payment_status'] == 'Pending'
+                  and order['order_status'] != 'Cancelled' %}
+
+                <form method="POST"
+                      action="{{ url_for('admin_mark_payment', order_id=order['order_id']) }}">
+
+                    <button type="submit">Mark as Paid</button>
+                </form>
+
+            {% endif %}
+        </td>
+
+        <td>{{ order['transaction_id'] or '-' }}</td>
+
+        <td>
+            <form method="POST"
+                  action="{{ url_for('admin_update_order', order_id=order['order_id']) }}">
+
+                <select name="order_status">
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Ready">Ready</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <button type="submit">Update</button>
+            </form>
+        </td>
+
+        <td>
+            <a href="{{ url_for('admin_order_details', order_id=order['order_id']) }}">
+                View
+            </a>
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="12">No orders found.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+</div>
+
+<br>
+
+<center>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</center>
+
+</body>
+</html>

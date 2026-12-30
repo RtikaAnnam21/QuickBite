@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite | Smart Canteen</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fffaf3;
+            color: #29251f;
+        }
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #ed762d;
+        }
+
+        .logo span {
+            color: #29251f;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav ul a:hover {
+            color: #ed762d;
+        }
+
+        .nav-btn {
+            background: #ed762d;
+            color: white;
+            padding: 11px 23px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            gap: 30px;
+        }
+
+        .hero-content {
+            max-width: 540px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffeadb;
+            color: #df6b27;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ed762d;
+        }
+
+        .hero p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #ed762d;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 8px 20px #ed762d40;
+        }
+
+        .primary-btn:hover,
+        .nav-btn:hover {
+            background: #cf5d19;
+        }
+
+        /* Food Image */
+
+        .hero-image {
+            width: 48%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 15px 20px 40px #00000018;
+        }
+
+        /* Features */
+
+        .features {
+            padding: 35px 8% 65px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 25px #00000008;
+        }
+
+        .emoji {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .feature h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* About */
+
+        #about {
+            text-align: center;
+            padding: 55px 8%;
+        }
+
+        #about h2 {
+            font-size: 28px;
+        }
+
+        #about p {
+            color: #777;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #29251f;
+            color: white;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            nav {
+                padding: 20px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 6%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .hero-image img {
+                height: 300px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav>
+
+        <div class="logo">
+            Quick<span>Bite.</span>
+        </div>
+
+        <ul>
+            <li>
+                <a href="{{ url_for('index') }}">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+
+        <a href="{{ url_for('admin_login') }}" class="nav-btn">
+            ADMIN
+        </a>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                🍽️ SMART FOOD ORDERING
+            </div>
+
+            <h1>
+                QUICKBITE!!!<br>
+                THE SMART <span>CANTEEN</span>
+            </h1>
+
+            <p>
+                Skip the queue and enjoy a smarter way of
+                ordering food. Explore your favourite meals,
+                place your order online and collect it fresh
+                from your college canteen.
+            </p>
+
+            <a href="{{ url_for('student_access') }}"
+               class="primary-btn">
+
+                Get Started →
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img
+                src="{{ url_for('static', filename='images/indexfood.jpeg') }}"
+                alt="Fresh healthy food">
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+
+    <section class="features">
+
+        <div class="feature">
+
+            <div class="emoji">⚡</div>
+
+            <h3>Quick Ordering</h3>
+
+            <p>
+                Order your favourite food in just a few clicks.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="emoji">🍱</div>
+
+            <h3>Fresh Food</h3>
+
+            <p>
+                Explore delicious food available in your canteen.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="emoji">🕒</div>
+
+            <h3>Save Your Time</h3>
+
+            <p>
+                Pre-order meals and avoid long waiting queues.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h2>About QUICKBITE!!
+               <br> The Smart Canteen <br></h2>
+
+        <p>
+            Smart Canteen is an online food pre-ordering
+            system designed to make college canteen services
+            easier, faster and more convenient for students.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer id="contact">
+
+        <p>Contact: +91 1234654386 / +91 9876123457</p>
+
+        <br>
+
+        <p>
+            © 2026 QuickBite | Made for a Better Campus Experience ❤️
+        </p>
+
+    </footer>
+
+
+</body>
+</html>

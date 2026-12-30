@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Profile - QuickBite</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff4e8;
+        }
+
+        .container {
+            width: 400px;
+            margin: 70px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            color: #ed762d;
+            text-align: center;
+        }
+
+        .detail {
+            padding: 15px;
+            margin: 12px 0;
+            background: #fff4e8;
+            border-radius: 7px;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            background: #ed762d;
+            color: white;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Profile</h1>
+
+    <div class="detail">
+        <strong>Admin ID:</strong> {{ admin['admin_id'] }}
+    </div>
+
+    <div class="detail">
+        <strong>Name:</strong> {{ admin['name'] }}
+    </div>
+
+    <div class="detail">
+        <strong>Email:</strong> {{ admin['email'] }}
+    </div>
+
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite - Student Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fffaf3;
+            color: #292929;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #ed762d;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* WELCOME SECTION */
+        .welcome {
+            padding: 45px 7%;
+            background: linear-gradient(120deg, #fff0e3, #ffe0c8);
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            color: #292929;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            padding: 40px 7%;
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px #00000012;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #fff0e3;
+        }
+
+        .food-info {
+            padding: 18px;
+        }
+
+        .food-info h3 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .category {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #ed762d;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .available {
+            color: #238444;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .unavailable {
+            color: #d33;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ADD TO CART FORM */
+        .cart-form {
+            margin-top: 15px;
+        }
+
+        .cart-form label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .cart-form input {
+            width: 75px;
+            padding: 9px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-family: inherit;
+        }
+
+        .cart-form button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #ed762d;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cart-form button:hover {
+            background: #d9601c;
+        }
+
+        .cart-form button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* FLASH MESSAGES */
+        .messages {
+            padding: 15px 7% 0;
+        }
+
+        .message {
+            background: #fff0e3;
+            border-left: 4px solid #ed762d;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        /* EMPTY MENU */
+        .empty-menu {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #292929;
+            color: white;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .menu-section {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header>
+    <div class="logo">🍔 QuickBite</div>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="{{ url_for('view_cart') }}">🛒 My Cart</a>
+        <a href="{{ url_for('student_orders') }}">My Orders</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<!-- FLASH MESSAGES -->
+<div class="messages">
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+</div>
+
+<!-- WELCOME SECTION -->
+<section class="welcome">
+    <h1>
+        Welcome to QuickBite!
+    </h1>
+
+    <p>
+        Hello, {{ session['student_name'] }}!
+        <br>
+        Explore delicious food and order your favourite meals
+        with our Smart Canteen Pre-Order System.
+    </p>
+</section>
+
+<!-- FOOD MENU -->
+<section class="menu-section" id="menu">
+
+    <h2 class="section-title">🍕 Explore Our Food Menu</h2>
+
+    {% if foods %}
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+
+        <div class="food-card">
+
+           {% if food['image'] %}
+    <img
+        src="{{ food['image'] if food['image'].startswith('http') else url_for('static', filename='uploads/' ~ food['image']) }}"
+        alt="{{ food['food_name'] }}"
+        class="food-image"
+        onerror="this.style.display='none';"
+    >
+{% else %}
+    <div class="food-image"
+         style="display:flex; align-items:center; justify-content:center;">
+        No Image Available
+    </div>
+{% endif %}
+
+            <div class="food-info">
+
+                <h3>{{ food['food_name'] }}</h3>
+
+                <p class="category">
+                    {{ food['category'] }}
+                </p>
+
+                <p class="description">
+                    {{ food['description'] }}
+                </p>
+
+                <p class="price">
+                    ₹{{ "%.2f"|format(food['price']) }}
+                </p>
+
+                {% if food['availability'] == 'Available' %}
+
+                    <p class="available">
+                        ● Available
+                    </p>
+
+                    <form
+                        action="{{ url_for('add_to_cart') }}"
+                        method="POST"
+                        class="cart-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="food_id"
+                            value="{{ food['food_id'] }}"
+                        >
+
+                        <label>Select Quantity</label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            max="20"
+                            required
+                        >
+
+                        <button type="submit">
+                            🛒 Add to Cart
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="unavailable">
+                        ● Currently Unavailable
+                    </p>
+
+                    <button
+                        type="button"
+                        disabled
+                        style="width:100%; padding:11px; margin-top:12px; border:0; border-radius:8px;"
+                    >
+                        Not Available
+                    </button>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+        <div class="empty-menu">
+            <h3>No food items available right now.</h3>
+            <p>Please check again later.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 QuickBite | Smart Canteen Pre-Order System</p>
+    <p>Fresh Food • Easy Ordering • Smart Pickup</p>
+</footer>
+
+</body>
+</html>

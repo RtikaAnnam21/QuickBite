@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Food - QuickBite</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff4e8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        h1 {
+            color: #ed762d;
+            text-align: center;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button, .back {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #ed762d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        button:hover, .back:hover {
+            background: #d9601c;
+        }
+
+        .message {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Food Item</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="food_name"
+            placeholder="Food Name"
+            required
+        >
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Breakfast</option>
+            <option>Snacks</option>
+            <option>Lunch</option>
+            <option>Beverages</option>
+            <option>Fast Food</option>
+            <option>Desserts</option>
+        </select>
+
+        <textarea
+            name="description"
+            placeholder="Food Description"
+        ></textarea>
+
+        <input
+            type="number"
+            name="price"
+            placeholder="Price in Rupees"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <!-- FOOD IMAGE URL -->
+        <input
+            type="url"
+            name="image"
+            placeholder="Food Image URL (optional)"
+        >
+
+        <select name="availability">
+            <option value="Available">Available</option>
+            <option value="Out of Stock">Out of Stock</option>
+        </select>
+
+        <button type="submit">
+            Save Food Item
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('admin_foods') }}">
+        Back to Food Management
+    </a>
+
+</div>
+
+</body>
+</html>

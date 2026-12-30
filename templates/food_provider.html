@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Provider - Smart Canteen</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7ef;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ed762d;
+        }
+
+        .search {
+            text-align: center;
+            margin: 25px;
+        }
+
+        input {
+            padding: 12px;
+            width: 220px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 11px 18px;
+            background: #ed762d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .order-card {
+            background: white;
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .token {
+            color: #ed762d;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        select {
+            padding: 9px;
+            border-radius: 5px;
+        }
+
+        a {
+            color: #ed762d;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Food Provider Dashboard</h1>
+
+<div class="search">
+    <form method="GET" action="{{ url_for('food_provider') }}">
+        <input
+            type="text"
+            name="token"
+            placeholder="Enter Token Number"
+            value="{{ search_token }}"
+        >
+        <button type="submit">Search Order</button>
+    </form>
+</div>
+
+{% for order in orders %}
+
+<div class="order-card">
+
+    <div class="token">
+        Token: {{ order['token_no'] }}
+    </div>
+
+    <p><b>Student:</b> {{ order['student_name'] }}</p>
+
+    <p><b>Phone:</b> {{ order['student_phone'] }}</p>
+
+    <p><b>Pickup Time:</b> {{ order['pickup_time'] }}</p>
+
+    <p><b>Order Date:</b> {{ order['order_date'] }}</p>
+
+    <h3>Ordered Food</h3>
+
+    {% for item in order_items[order['order_id']] %}
+        <p>
+            {{ item['food_name'] }}
+            × {{ item['quantity'] }}
+            — ₹{{ item['subtotal'] }}
+        </p>
+    {% endfor %}
+
+    <p><b>Total:</b> ₹{{ order['total_amount'] }}</p>
+
+    <p class="status">
+        Current Status: {{ order['order_status'] }}
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('food_provider_update', order_id=order['order_id']) }}">
+
+        <select name="order_status">
+            <option value="Preparing">Preparing</option>
+            <option value="Ready">Ready</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <button type="submit">Update Status</button>
+    </form>
+
+</div>
+
+{% else %}
+
+<p style="text-align:center;">No matching orders found.</p>
+
+{% endfor %}
+
+<center>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+</center>
+
+</body>
+</html>

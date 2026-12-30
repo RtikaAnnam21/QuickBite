@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Food - QuickBite</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff4e8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #0002;
+        }
+
+        h1 {
+            color: #ed762d;
+            text-align: center;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        button, a {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #ed762d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        button:hover, a:hover {
+            background: #d9601c;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        .current-image {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Food Item</h1>
+
+    <form method="POST">
+
+        <label>Food Name</label>
+        <input
+            type="text"
+            name="food_name"
+            value="{{ food['food_name'] }}"
+            required
+        >
+
+        <label>Category</label>
+        <input
+            type="text"
+            name="category"
+            value="{{ food['category'] }}"
+            required
+        >
+
+        <label>Description</label>
+        <textarea
+            name="description"
+            placeholder="Description"
+        >{{ food['description'] or '' }}</textarea>
+
+        <label>Price (₹)</label>
+        <input
+            type="number"
+            name="price"
+            value="{{ food['price'] }}"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <label>Food Image URL</label>
+
+        <input
+            type="url"
+            name="image"
+            value="{{ food['image'] or '' }}"
+            placeholder="Paste Food Image URL here"
+        >
+
+        <p class="note">
+            Leave the existing URL unchanged if you want to keep the current image.
+        </p>
+
+        {% if food['image'] %}
+            <p>Current Food Image:</p>
+
+            <img
+                src="{{ food['image'] if food['image'].startswith('http') else url_for('static', filename='uploads/' ~ food['image']) }}"
+                class="current-image"
+                alt="{{ food['food_name'] }}"
+            >
+        {% endif %}
+
+        <label>Availability</label>
+
+        <select name="availability">
+
+            <option value="Available"
+                {% if food['availability'] == 'Available' %}selected{% endif %}>
+                Available
+            </option>
+
+            <option value="Out of Stock"
+                {% if food['availability'] == 'Out of Stock' %}selected{% endif %}>
+                Out of Stock
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Update Food
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('admin_foods') }}">
+        Back to Food List
+    </a>
+
+</div>
+
+</body>
+</html>
